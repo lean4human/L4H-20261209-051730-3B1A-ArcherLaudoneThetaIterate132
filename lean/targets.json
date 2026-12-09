@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-051730-3B1A-ArcherLaudoneThetaIterate132",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write each cycle with its largest entry first, order the cycles by increasing largest entry, and erase the parentheses. Read the resulting word as the one-line permutation $\\theta(\\pi)$. Let $t_n^2(132)$ count the permutations for which $\\pi$, $\\theta(\\pi)$, and $\\theta^2(\\pi)$ all avoid the classical pattern $132$.\n\nProve that for every integer $n\\ge 2$, with $m=\\lfloor n/3\\rfloor$, the following formula holds.\n\n$$\nt_n^2(132)=\n\\begin{cases}\nm^3+3m^2+2m-1 & n=3m,\\\\\nm^3+4m^2+4m & n=3m+1,\\\\\nm^3+5m^2+7m+2 & n=3m+2.\n\\end{cases}\n$$",
+          "title": "Archer–Laudone Conjecture 4.5 on 132 avoidance through the second iterate of the fundamental bijection",
+          "value": "The three cubic formulas give an exact count for every size of permutation from n = 2, with coefficients depending on n modulo 3."
+        },
+        "zh": {
+          "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的排列。将每个循环的最大元素写在首位，按最大元素递增排列各循环，再去掉括号，所得序列就是 $\\theta(\\pi)$ 的单行表示。记 $t_n^2(132)$ 为 $\\pi$、$\\theta(\\pi)$ 和 $\\theta^2(\\pi)$ 都避免经典模式 $132$ 的排列数。\n\n证明对每个整数 $n\\ge 2$，令 $m=\\lfloor n/3\\rfloor$，有下式。\n\n$$\nt_n^2(132)=\n\\begin{cases}\nm^3+3m^2+2m-1 & n=3m,\\\\\nm^3+4m^2+4m & n=3m+1,\\\\\nm^3+5m^2+7m+2 & n=3m+2.\n\\end{cases}\n$$",
+          "title": "Archer–Laudone 关于基本双射前两次迭代中 132 避模式计数的猜想 4.5",
+          "value": "三个三次多项式给出每个规模 n ≥ 2 的精确计数，所用系数由 n 除以 3 的余数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kassie Archer",
+          "Robert P. Laudone"
+        ],
+        "locator": "arXiv:2407.06338v1, §4, p. 15, Conjecture 4.5, all three rows of the displayed formula for t_n^2(132), for n ≥ 2.",
+        "path": "README.md",
+        "prior_credit": "Kassie Archer and Robert P. Laudone posed the conjecture in 2024. The first conjunct of TrureTuring's ThetaIterate.result at the cited revision proves the second-iterate count for every n ≥ 2.\n\nKassie Archer 与 Robert P. Laudone 于 2024 年提出该猜想。所引固定提交中的 TrureTuring 定理 ThetaIterate.result 的第一个合取项证明了每个 n ≥ 2 的二次迭代计数。",
+        "revision": "fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
+        "sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233"
+      },
+      "state": "preparing",
+      "target_digest": "874f25d2b9b67e6fe88b98f3f250295ed983f84fa141f3235dbea2137d22bfc7"
+    }
+  }
 }
