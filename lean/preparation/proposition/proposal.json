@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$",
+      "id": "permutation-domain",
+      "lean_fragment": "def ArcherLaudone132.avoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i ≤ 2, ¬ contains132 (theta^[i] p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write each cycle with its largest entry first, order the cycles by increasing largest entry, and erase the parentheses. Read the resulting word as the one-line permutation $\\theta(\\pi)$.",
+      "id": "fundamental-bijection",
+      "lean_fragment": "def ArcherLaudone132.image (p : List ℕ) (x : ℕ) : ℕ :=\n  p.getD (x - 1) 0\n\n/-- Read the cycle of `m` from `m` up to its first return. -/\ndef ArcherLaudone132.cycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  m :: ((List.range p.length).map fun i => (image p)^[i + 1] m).takeWhile (· ≠ m)\n\n/-- The cycles in standard form start at their largest element. -/\ndef ArcherLaudone132.IsLeader (p : List ℕ) (m : ℕ) : Prop :=\n  ∀ y ∈ cycleFrom p m, y ≤ m\n\ninstance (p : List ℕ) (m : ℕ) : Decidable (ArcherLaudone132.IsLeader p m) := by\n  unfold ArcherLaudone132.IsLeader\n  infer_instance\n\n/-- List the cycles in increasing order of their largest elements and erase parentheses. -/\ndef ArcherLaudone132.theta (p : List ℕ) : List ℕ :=\n  ((List.range' 1 p.length).filter fun m => decide (IsLeader p m)).flatMap (cycleFrom p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A permutation $w$ avoids $132$ if there are no positions $i<j<k$ with $w_i<w_k<w_j$. The positions need only be strictly increasing.",
+      "id": "classical-pattern",
+      "lean_fragment": "def ArcherLaudone132.contains132 (p : List ℕ) : Prop :=\n  ∃ a b c : ℕ, a < b ∧ b < c ∧ [a, c, b].Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $t_n^2(132)$ count the permutations for which $\\pi$, $\\theta(\\pi)$, and $\\theta^2(\\pi)$ all avoid the classical pattern $132$.",
+      "id": "iteration-depth",
+      "lean_fragment": "/-- The one-line permutations of size `n` that avoid 132 through the second iterate. -/\ndef ArcherLaudone132.avoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i ≤ 2, ¬ contains132 (theta^[i] p)}\n\n/-- Archer–Laudone, arXiv:2407.06338v1, Conjecture 4.5, the formula for `t_n^2(132)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (ArcherLaudone132.avoiders n).ncard =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$, with $m=\\lfloor n/3\\rfloor$, the following formula holds.",
+      "id": "size-and-quotient",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (ArcherLaudone132.avoiders n).ncard =\n      let m := n / 3\n      if n % 3 = 0 then m ^ 3 + 3 * m ^ 2 + 2 * m - 1\n      else if n % 3 = 1 then m ^ 3 + 4 * m ^ 2 + 4 * m\n      else m ^ 3 + 5 * m ^ 2 + 7 * m + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m^3+3m^2+2m-1 & n=3m,",
+      "id": "residue-zero",
+      "lean_fragment": "      let m := n / 3\n      if n % 3 = 0 then m ^ 3 + 3 * m ^ 2 + 2 * m - 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m^3+4m^2+4m & n=3m+1,",
+      "id": "residue-one",
+      "lean_fragment": "      let m := n / 3\n      if n % 3 = 0 then m ^ 3 + 3 * m ^ 2 + 2 * m - 1\n      else if n % 3 = 1 then m ^ 3 + 4 * m ^ 2 + 4 * m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "m^3+5m^2+7m+2 & n=3m+2.",
+      "id": "residue-two",
+      "lean_fragment": "      let m := n / 3\n      if n % 3 = 0 then m ^ 3 + 3 * m ^ 2 + 2 * m - 1\n      else if n % 3 = 1 then m ^ 3 + 4 * m ^ 2 + 4 * m\n      else m ^ 3 + 5 * m ^ 2 + 7 * m + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the count as the finite cardinality of the classical 132-avoiding iterates and gives each cubic branch for its residue class.",
+      "credit": "Kassie Archer and Robert P. Laudone posed the three-row second-iterate formula in arXiv:2407.06338v1. The later TrureTuring theorem proves the formula.",
+      "motivation": "Counting permutations that continue to avoid 132 after two applications of the fundamental bijection gives an exact size-dependent enumeration of this class.",
+      "statement": "For a permutation $\\pi$ of $[n]=\\{1,\\ldots,n\\}$, write each cycle with its largest entry first, order the cycles by increasing largest entry, and erase the parentheses. Read the resulting word as the one-line permutation $\\theta(\\pi)$. Let $t_n^2(132)$ count the permutations for which $\\pi$, $\\theta(\\pi)$, and $\\theta^2(\\pi)$ all avoid the classical pattern $132$.\n\nProve that for every integer $n\\ge 2$, with $m=\\lfloor n/3\\rfloor$, the following formula holds.\n\n$$\nt_n^2(132)=\n\\begin{cases}\nm^3+3m^2+2m-1 & n=3m,\\\\\nm^3+4m^2+4m & n=3m+1,\\\\\nm^3+5m^2+7m+2 & n=3m+2.\n\\end{cases}\n$$",
+      "title": "Archer–Laudone Conjecture 4.5 on 132 avoidance through the second iterate of the fundamental bijection"
+    },
+    "zh": {
+      "contribution": "Lean 目标用有限集合基数表示原计数，并按规模除以三的余数给出三个三次多项式分支。",
+      "credit": "Kassie Archer 与 Robert P. Laudone 在 arXiv:2407.06338v1 猜想 4.5 中提出三支二次迭代公式，后续 TrureTuring 定理证明了该公式。",
+      "motivation": "这一计数刻画在基本双射下连续两次迭代后仍避免经典模式 132 的排列，并给出每个规模的精确个数。",
+      "statement": "设 $\\pi$ 是 $[n]=\\{1,\\ldots,n\\}$ 上的排列。将每个循环的最大元素写在首位，按最大元素递增排列各循环，再去掉括号，所得序列就是 $\\theta(\\pi)$ 的单行表示。记 $t_n^2(132)$ 为 $\\pi$、$\\theta(\\pi)$ 和 $\\theta^2(\\pi)$ 都避免经典模式 $132$ 的排列数。\n\n证明对每个整数 $n\\ge 2$，令 $m=\\lfloor n/3\\rfloor$，有下式。\n\n$$\nt_n^2(132)=\n\\begin{cases}\nm^3+3m^2+2m-1 & n=3m,\\\\\nm^3+4m^2+4m & n=3m+1,\\\\\nm^3+5m^2+7m+2 & n=3m+2.\n\\end{cases}\n$$",
+      "title": "Archer–Laudone 关于基本双射前两次迭代中 132 避模式计数的猜想 4.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-051730-3B1A-ArcherLaudoneThetaIterate132",
+  "review_scope": {
+    "boundary_cases": "The bound starts at n = 2, where the formula is 2. The first admissible sizes in the other two branches are n = 3 and n = 4, with counts 5 and 9. The subtraction in the first branch is exact because its quotient is at least one.",
+    "correspondence": {
+      "conclusion": "The cardinality equals m³ + 3m² + 2m − 1, m³ + 4m² + 4m or m³ + 5m² + 7m + 2 in residues 0, 1 or 2 respectively.",
+      "correspondence": "One-line notation is bijective on the counted domain. The leader condition reconstructs the exact cycle convention, and a sublist with relative order 132 matches the index condition in Section 2. Division and remainder determine the three stated cases.",
+      "definitions": "Valid list permutations contain the labels 1 through n once each. Forward cycles are rotated at their maxima, sorted by those maxima, and flattened. A sublist [a, c, b] with a < b < c witnesses classical containment.",
+      "hypotheses": "For each n ≥ 2 the count ranges over permutations of [n] avoiding 132 at exponents zero, one and two. The Euclidean quotient determines m.",
+      "reviewer": "site-review--5Gg1jfIa5lOn9l_k5drxylGhuAugplugkAd87TGCiI",
+      "scope": "The target covers the complete displayed formula for depth two, all three residue branches and every n ≥ 2. The subsequent depth-three-and-higher table is a separate source claim. Archer and Laudone receive conjecture credit and TrureTuring receives credit for the later solution.",
+      "source_statement": "Conjecture 4.5, page 15, gives the three-row formula for t_n^2(132) for every n ≥ 2. Section 4, page 11, defines simultaneous avoidance through a given iterate."
+    },
+    "dependencies": "The source target uses Mathlib list, finite set cardinality and function-iteration definitions. The separately checked solution identifies the counted set with that of the pinned TrureTuring theorem.",
+    "domains": "Sizes, labels, iterates and results are natural numbers. Counted words are permutations of the label list [1, …, n], so the counted set is finite.",
+    "nonvacuity": "The identity word is a fixed point of theta and avoids 132 at every depth. The sizes 2, 3 and 4 exercise every possible remainder and satisfy the size premise.",
+    "preparer": "site-publication-fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
+    "reviewer": "site-review--5Gg1jfIa5lOn9l_k5drxylGhuAugplugkAd87TGCiI",
+    "source_sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233",
+    "target_digest": "874f25d2b9b67e6fe88b98f3f250295ed983f84fa141f3235dbea2137d22bfc7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kassie Archer",
+      "Robert P. Laudone"
+    ],
+    "locator": "arXiv:2407.06338v1, §4, p. 15, Conjecture 4.5, all three rows of the displayed formula for t_n^2(132), for n ≥ 2.",
+    "path": "README.md",
+    "prior_credit": "Kassie Archer and Robert P. Laudone posed the conjecture in 2024. The first conjunct of TrureTuring's ThetaIterate.result at the cited revision proves the second-iterate count for every n ≥ 2.\n\nKassie Archer 与 Robert P. Laudone 于 2024 年提出该猜想。所引固定提交中的 TrureTuring 定理 ThetaIterate.result 的第一个合取项证明了每个 n ≥ 2 的二次迭代计数。",
+    "revision": "fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
+    "sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233"
+  },
+  "source_digest": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233",
+  "sources": {
+    "README.md": {
+      "sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.GetD\nimport Mathlib.Data.List.Range\nimport Mathlib.Data.Set.Card\nimport Mathlib.Logic.Function.Iterate\n\n/-- The image of the label `x` in a one-line permutation of `{1, …, n}`. -/\ndef ArcherLaudone132.image (p : List ℕ) (x : ℕ) : ℕ :=\n  p.getD (x - 1) 0\n\n/-- Read the cycle of `m` from `m` up to its first return. -/\ndef ArcherLaudone132.cycleFrom (p : List ℕ) (m : ℕ) : List ℕ :=\n  m :: ((List.range p.length).map fun i => (image p)^[i + 1] m).takeWhile (· ≠ m)\n\n/-- The cycles in standard form start at their largest element. -/\ndef ArcherLaudone132.IsLeader (p : List ℕ) (m : ℕ) : Prop :=\n  ∀ y ∈ cycleFrom p m, y ≤ m\n\ninstance (p : List ℕ) (m : ℕ) : Decidable (ArcherLaudone132.IsLeader p m) := by\n  unfold ArcherLaudone132.IsLeader\n  infer_instance\n\n/-- List the cycles in increasing order of their largest elements and erase parentheses. -/\ndef ArcherLaudone132.theta (p : List ℕ) : List ℕ :=\n  ((List.range' 1 p.length).filter fun m => decide (IsLeader p m)).flatMap (cycleFrom p)\n\n/-- A 132 occurrence is a subsequence of the form `a, c, b` with `a < b < c`. -/\ndef ArcherLaudone132.contains132 (p : List ℕ) : Prop :=\n  ∃ a b c : ℕ, a < b ∧ b < c ∧ [a, c, b].Sublist p\n\n/-- The one-line permutations of size `n` that avoid 132 through the second iterate. -/\ndef ArcherLaudone132.avoiders (n : ℕ) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ ∀ i ≤ 2, ¬ contains132 (theta^[i] p)}\n\n/-- Archer–Laudone, arXiv:2407.06338v1, Conjecture 4.5, the formula for `t_n^2(132)`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    (ArcherLaudone132.avoiders n).ncard =\n      let m := n / 3\n      if n % 3 = 0 then m ^ 3 + 3 * m ^ 2 + 2 * m - 1\n      else if n % 3 = 1 then m ^ 3 + 4 * m ^ 2 + 4 * m\n      else m ^ 3 + 5 * m ^ 2 + 7 * m + 2\n",
+    "state": "preparing",
+    "target_digest": "874f25d2b9b67e6fe88b98f3f250295ed983f84fa141f3235dbea2137d22bfc7"
+  },
+  "target_id": "proposition"
+}
