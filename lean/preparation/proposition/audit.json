@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 2 the represented words are [1, 2] and [2, 1], with no label 0 in either word.",
+      "clause": "permutation-domain",
+      "conclusion": "Each permutation has one list in one-line notation, so the list representation preserves the count.",
+      "definitions": "List.range’ 1 n lists each of the labels 1 through n once, and List.Perm imposes exactly its multiset.",
+      "dependencies": "The permutation domain uses the canonical natural-number range and Mathlib list permutation relation.",
+      "hypotheses": "The List.Perm conjunct restricts every counted word to length n with each legal label occurring once.",
+      "nonvacuity": "The ascending list is always a valid permutation and supplies a concrete member of the domain.",
+      "quantifiers": "For each size n the counted variable ranges over the permutations of that single size.",
+      "scope_and_credit": "This is the S_n convention of Archer and Laudone in Section 2 of the cited preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A fixed point returns after one step and contributes one letter through the initial cons. A cycle of length n closes on the last tested step.",
+      "clause": "fundamental-bijection",
+      "conclusion": "The concatenation includes each cycle exactly once with the prescribed first entry, giving the next one-line permutation on the same labels.",
+      "definitions": "Index x minus one reads the one-line image. IsLeader selects the maximum of its cycle and flatMap concatenates the selected cycles in increasing order of maxima.",
+      "dependencies": "The construction uses natural-number list indexing, iteration of the forward image and a decidable finite leader test.",
+      "hypotheses": "A List.Perm input ensures all orbit labels stay in range and the return length is at most n, so the fallback value is never reached on a cycle.",
+      "nonvacuity": "For the rank-standardized input 41352876 from the Section 2 example, the forward cycles start at 3, 5, 7 and 8 and concatenate to 35214786.",
+      "quantifiers": "For every admissible input word and each label, the orbit of that label determines its cycle.",
+      "scope_and_credit": "Archer and Laudone specify this standard cycle convention in Section 2 and attribute the fundamental bijection there to reference 14, page 30.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word of length two has no length-three sublist. The word [1, 3, 2] itself witnesses an occurrence at length three.",
+      "clause": "classical-pattern",
+      "conclusion": "Negating contains132 is equivalent to avoidance of the classical pattern at the selected iterate.",
+      "definitions": "If the chosen values in increasing rank are a, b, c, appearance as the sublist [a, c, b] is exactly relative order 132.",
+      "dependencies": "Mathlib List.Sublist preserves the order of the chosen entries with arbitrary gaps and requires no adjacency condition.",
+      "hypotheses": "The occurrence demands a < b and b < c. The sublist relation permits intervening entries between the chosen positions.",
+      "nonvacuity": "The two strict inequalities require three distinct values, which are available in a permutation of size at least three.",
+      "quantifiers": "The avoidance predicate negates the existence of any three positions in increasing order with the requisite value order.",
+      "scope_and_credit": "Section 2 defines classical patterns by strictly increasing positions and the same relative order as the pattern.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 both permutations avoid a length-three pattern at each of the three exponents.",
+      "clause": "iteration-depth",
+      "conclusion": "The finite set cardinality is the number of distinct starting permutations satisfying all tests, irrespective of their orbit lengths.",
+      "definitions": "Function iteration at zero gives the original word, and iteration at two composes theta with itself.",
+      "dependencies": "The counted set is contained in the finite set enumerated by permutations of List.range’ 1 n, so Set.ncard gives ordinary finite cardinality.",
+      "hypotheses": "Each counted input is a valid permutation, and the avoidance predicate is required independently at all three exponents.",
+      "nonvacuity": "The identity permutation remains unchanged by theta and avoids 132, so it belongs to the counted set for every size.",
+      "quantifiers": "The variable i ranges over natural numbers subject to i ≤ 2, exactly the exponents 0, 1 and 2.",
+      "scope_and_credit": "Section 4 defines the through-depth count t. Section 5 defines a separate fixed-point count f using equality to the iterate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first admitted sizes for residues 0, 1 and 2 are respectively n = 3, n = 4 and n = 2.",
+      "clause": "size-and-quotient",
+      "conclusion": "Euclidean division partitions all admissible sizes into n = 3m, n = 3m + 1 and n = 3m + 2, with one formula in each case.",
+      "definitions": "Lean natural-number division n / 3 is the Euclidean quotient, equal to the floor of n divided by 3.",
+      "dependencies": "Nat division and remainder by 3 satisfy n = 3 * (n / 3) + n % 3 and n % 3 < 3.",
+      "hypotheses": "The single size hypothesis is 2 ≤ n. The variable m is determined by n and needs no independent hypothesis.",
+      "nonvacuity": "Each of those three explicit sizes satisfies the bound and reaches the corresponding Lean branch.",
+      "quantifiers": "The outer universal quantifier applies to every natural size n satisfying 2 ≤ n with no upper bound.",
+      "scope_and_credit": "The lower bound comes from the displayed second-iterate conjecture on page 15. The paper calls the quotient k, and the manuscript calls it m.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first admissible multiple n = 3, the formula gives 5. The inadmissible multiple n = 0 is outside the premise.",
+      "clause": "residue-zero",
+      "conclusion": "The asserted count in the first branch is the first row of the displayed formula, with each coefficient and the minus sign preserved.",
+      "definitions": "The expression has cubic coefficient 1, quadratic coefficient 3, linear coefficient 2 and constant term minus one.",
+      "dependencies": "The residue test identifies exactly the multiples of 3, and the preceding lower bound prevents truncation of the subtraction.",
+      "hypotheses": "The hypotheses 2 ≤ n and n % 3 = 0 force m ≥ 1, so natural subtraction by one agrees with integer subtraction.",
+      "nonvacuity": "For size three the unique word containing the pattern is 132, which is fixed by theta. The other five therefore avoid through the prescribed depth.",
+      "quantifiers": "The first branch applies to every admissible n divisible by 3, equivalently n = 3m for the quotient m.",
+      "scope_and_credit": "This is the first cubic row of Archer and Laudone’s displayed t_n^2(132) equation on page 15.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least admissible input n = 4 has quotient one and gives 9. Size n = 1 lies outside the theorem.",
+      "clause": "residue-one",
+      "conclusion": "The equality uses the original second row m cubed plus four m squared plus four m, with zero constant term.",
+      "definitions": "The quotient m denotes (n − 1)/3 in this residue class. The formula uses coefficients 1, 4 and 4.",
+      "dependencies": "The distinction from the first branch follows from uniqueness of Euclidean remainder, and all polynomial operations are on naturals.",
+      "hypotheses": "An admissible size in this branch satisfies n ≥ 4 and automatically fails the earlier remainder-zero test.",
+      "nonvacuity": "The admissible input n = 4 reaches this branch and its cardinal is checked by direct enumeration.",
+      "quantifiers": "The second branch applies to every admissible n with remainder 1 after division by 3.",
+      "scope_and_credit": "This is the middle cubic row of Conjecture 4.5’s displayed equation for the second-iterate count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Size n = 2 is admitted, has quotient zero and evaluates to 2 without requiring m to be positive.",
+      "clause": "residue-two",
+      "conclusion": "The final else branch asserts exactly the last row of the displayed cubic formula with positive constant term two.",
+      "definitions": "In the last branch m is the Euclidean quotient. The polynomial has coefficients 1, 5, 7 and constant term 2.",
+      "dependencies": "Exhaustiveness of the final branch follows from Nat.mod_lt with positive divisor 3 and the previous two tests.",
+      "hypotheses": "Both failed tests imply remainder 2 because the natural remainder upon division by 3 is less than 3.",
+      "nonvacuity": "Both one-line words of size two are counted because no iterate can contain a classical length-three pattern at that size.",
+      "quantifiers": "Every admissible n not selected by the first two tests has remainder 2 and is of the form n = 3m + 2.",
+      "scope_and_credit": "This is the final cubic row of Archer and Laudone’s page 15 second-iterate equation, including the small size n = 2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "569a5b1981256fe53cad7de97e3fdba7746bffb4478aa139b9e33415808095f2",
+  "repository": "lean4human/L4H-20261209-051730-3B1A-ArcherLaudoneThetaIterate132",
+  "reviewer_operation": "site-review--5Gg1jfIa5lOn9l_k5drxylGhuAugplugkAd87TGCiI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement carries the entire displayed second-iterate formula from page 15, with all three residues and the lower bound n ≥ 2. The audited clauses also account for the permutation domain, standard cycle convention, classical occurrence and simultaneous avoidance through exponent two. The subsequent table concerns higher iteration depths and is a separate clause of the paper outside this registered scope.",
+  "source_digest": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233",
+  "target_id": "proposition"
+}
