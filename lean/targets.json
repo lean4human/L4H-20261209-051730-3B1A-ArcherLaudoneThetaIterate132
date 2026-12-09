@@ -24,6 +24,30 @@
           "value": "三个三次多项式给出每个规模 n ≥ 2 的精确计数，所用系数由 n 除以 3 的余数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The bound starts at n = 2, where the formula is 2. The first admissible sizes in the other two branches are n = 3 and n = 4, with counts 5 and 9. The subtraction in the first branch is exact because its quotient is at least one.",
+        "correspondence": {
+          "conclusion": "The cardinality equals m³ + 3m² + 2m − 1, m³ + 4m² + 4m or m³ + 5m² + 7m + 2 in residues 0, 1 or 2 respectively.",
+          "correspondence": "One-line notation is bijective on the counted domain. The leader condition reconstructs the exact cycle convention, and a sublist with relative order 132 matches the index condition in Section 2. Division and remainder determine the three stated cases.",
+          "definitions": "Valid list permutations contain the labels 1 through n once each. Forward cycles are rotated at their maxima, sorted by those maxima, and flattened. A sublist [a, c, b] with a < b < c witnesses classical containment.",
+          "hypotheses": "For each n ≥ 2 the count ranges over permutations of [n] avoiding 132 at exponents zero, one and two. The Euclidean quotient determines m.",
+          "reviewer": "site-review--5Gg1jfIa5lOn9l_k5drxylGhuAugplugkAd87TGCiI",
+          "scope": "The target covers the complete displayed formula for depth two, all three residue branches and every n ≥ 2. The subsequent depth-three-and-higher table is a separate source claim. Archer and Laudone receive conjecture credit and TrureTuring receives credit for the later solution.",
+          "source_statement": "Conjecture 4.5, page 15, gives the three-row formula for t_n^2(132) for every n ≥ 2. Section 4, page 11, defines simultaneous avoidance through a given iterate."
+        },
+        "dependencies": "The source target uses Mathlib list, finite set cardinality and function-iteration definitions. The separately checked solution identifies the counted set with that of the pinned TrureTuring theorem.",
+        "domains": "Sizes, labels, iterates and results are natural numbers. Counted words are permutations of the label list [1, …, n], so the counted set is finite.",
+        "evidence": {
+          "audit_sha256": "2e61901e95a69fa107121cb8afb96ee608ec267c9bf58788767de61f18369493",
+          "owner_pull_request": 1,
+          "proposal_sha256": "569a5b1981256fe53cad7de97e3fdba7746bffb4478aa139b9e33415808095f2"
+        },
+        "nonvacuity": "The identity word is a fixed point of theta and avoids 132 at every depth. The sizes 2, 3 and 4 exercise every possible remainder and satisfy the size premise.",
+        "preparer": "site-publication-fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
+        "reviewer": "site-review--5Gg1jfIa5lOn9l_k5drxylGhuAugplugkAd87TGCiI",
+        "source_sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233",
+        "target_digest": "874f25d2b9b67e6fe88b98f3f250295ed983f84fa141f3235dbea2137d22bfc7"
+      },
       "source": {
         "authors": [
           "Kassie Archer",
@@ -35,7 +59,7 @@
         "revision": "fa5ad62d0810cc29cc4bc8920def65dbf3e3ccce",
         "sha256": "1fe2090f35e0f555e2559b07ac40045f60a805b3cc7f71f7029b1e2c7d082233"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "874f25d2b9b67e6fe88b98f3f250295ed983f84fa141f3235dbea2137d22bfc7"
     }
   }
